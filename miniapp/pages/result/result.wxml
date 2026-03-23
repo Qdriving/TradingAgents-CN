@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="card">
+    <view class="title">分析结果</view>
+    <view class="subtitle">任务ID：{{taskId}}</view>
+
+    <button class="primary-btn" loading="{{loading}}" bindtap="loadResult">刷新结果</button>
+    <button style="margin-top: 12rpx;" bindtap="copyResult">复制文本</button>
+  </view>
+
+  <view class="card">
+    <text selectable="true" space="ensp">{{resultText || '暂无结果，请稍后重试。'}}</text>
+  </view>
+</view>
