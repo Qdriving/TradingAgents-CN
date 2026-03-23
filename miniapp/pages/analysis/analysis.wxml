@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="card">
+    <view class="title">发起股票分析</view>
+    <view class="subtitle">调用后端 /api/analysis/single 接口</view>
+
+    <input class="input" placeholder="股票代码，例如 000001" value="{{symbol}}" bindinput="onSymbolInput" />
+
+    <radio-group bindchange="onMarketChange">
+      <label style="margin-right: 20rpx;"><radio value="A股" checked="{{marketType==='A股'}}" />A股</label>
+      <label style="margin-right: 20rpx;"><radio value="港股" checked="{{marketType==='港股'}}" />港股</label>
+      <label><radio value="美股" checked="{{marketType==='美股'}}" />美股</label>
+    </radio-group>
+
+    <button class="primary-btn" loading="{{loading}}" bindtap="handleSubmit">提交分析任务</button>
+  </view>
+
+  <view class="card">
+    <view>任务ID：{{taskId || '未创建'}}</view>
+    <view style="margin: 12rpx 0;">状态：{{statusText}}</view>
+    <progress percent="{{progress}}" active="{{polling}}" stroke-width="8" />
+
+    <button class="primary-btn" bindtap="gotoResult">查看结果</button>
+    <button bindtap="logout" style="margin-top: 12rpx;">退出登录</button>
+  </view>
+</view>
